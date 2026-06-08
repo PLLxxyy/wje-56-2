@@ -1,40 +1,7 @@
 import { History, Trash2, Calendar, Layout, Image } from 'lucide-react';
 import { usePodcastStore } from '../store/usePodcastStore';
-import { ExportRecord, TemplateType } from '../types';
-
-const templateNames: Record<TemplateType, string> = {
-  dark: '深色播客风',
-  note: '知识笔记风',
-  retro: '复古磁带风',
-  minimal: '极简时间轴风',
-};
-
-const sizeNames: Record<string, string> = {
-  portrait: '竖版 9:16',
-  square: '方形 1:1',
-};
-
-function formatDate(timestamp: number): string {
-  const date = new Date(timestamp);
-  const now = new Date();
-  const diffMs = now.getTime() - date.getTime();
-  const diffMins = Math.floor(diffMs / 60000);
-  const diffHours = Math.floor(diffMs / 3600000);
-  const diffDays = Math.floor(diffMs / 86400000);
-
-  if (diffMins < 1) return '刚刚';
-  if (diffMins < 60) return `${diffMins} 分钟前`;
-  if (diffHours < 24) return `${diffHours} 小时前`;
-  if (diffDays < 7) return `${diffDays} 天前`;
-
-  return date.toLocaleDateString('zh-CN', {
-    year: 'numeric',
-    month: '2-digit',
-    day: '2-digit',
-    hour: '2-digit',
-    minute: '2-digit',
-  });
-}
+import { ExportRecord, TEMPLATE_NAMES, SIZE_NAMES } from '../types';
+import { formatDate } from '../lib/utils';
 
 function ExportRecordItem({ record }: { record: ExportRecord }) {
   const { removeExportRecord } = usePodcastStore();
@@ -52,11 +19,11 @@ function ExportRecordItem({ record }: { record: ExportRecord }) {
           <div className="mt-2 flex flex-wrap items-center gap-3 text-xs">
             <div className="flex items-center gap-1.5 text-zinc-400">
               <Layout className="w-3.5 h-3.5" />
-              <span>{templateNames[record.template]}</span>
+              <span>{TEMPLATE_NAMES[record.template]}</span>
             </div>
             <div className="flex items-center gap-1.5 text-zinc-400">
               <Image className="w-3.5 h-3.5" />
-              <span>{sizeNames[record.size]}</span>
+              <span>{SIZE_NAMES[record.size]}</span>
             </div>
             <div className="flex items-center gap-1.5 text-zinc-500">
               <Calendar className="w-3.5 h-3.5" />

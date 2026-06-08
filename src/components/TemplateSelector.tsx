@@ -1,13 +1,6 @@
 import { Palette } from 'lucide-react';
 import { usePodcastStore } from '../store/usePodcastStore';
-import { TemplateType } from '../types';
-
-const templates: { id: TemplateType; name: string; preview: string }[] = [
-  { id: 'dark', name: '深色播客风', preview: 'bg-gradient-to-br from-zinc-900 via-purple-900/20 to-zinc-900' },
-  { id: 'note', name: '知识笔记风', preview: 'bg-amber-50' },
-  { id: 'retro', name: '复古磁带风', preview: 'bg-gradient-to-br from-orange-200 to-amber-300' },
-  { id: 'minimal', name: '极简时间轴风', preview: 'bg-white' },
-];
+import { TEMPLATES } from '../types';
 
 export function TemplateSelector() {
   const { template, setTemplate } = usePodcastStore();
@@ -19,7 +12,7 @@ export function TemplateSelector() {
         卡片模板
       </h3>
       <div className="grid grid-cols-2 gap-3">
-        {templates.map((t) => (
+        {TEMPLATES.map((t) => (
           <button
             key={t.id}
             onClick={() => setTemplate(t.id)}

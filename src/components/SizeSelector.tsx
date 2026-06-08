@@ -1,11 +1,6 @@
 import { Maximize2 } from 'lucide-react';
 import { usePodcastStore } from '../store/usePodcastStore';
-import { SizeType } from '../types';
-
-const sizes: { id: SizeType; name: string; desc: string }[] = [
-  { id: 'portrait', name: '竖版 9:16', desc: '微博、小红书' },
-  { id: 'square', name: '方形 1:1', desc: '朋友圈、Instagram' },
-];
+import { SIZES } from '../types';
 
 export function SizeSelector() {
   const { size, setSize } = usePodcastStore();
@@ -17,7 +12,7 @@ export function SizeSelector() {
         卡片尺寸
       </h3>
       <div className="grid grid-cols-2 gap-3">
-        {sizes.map((s) => (
+        {SIZES.map((s) => (
           <button
             key={s.id}
             onClick={() => setSize(s.id)}
