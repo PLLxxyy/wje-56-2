@@ -3,6 +3,7 @@ import { ChapterInput } from './ChapterInput';
 import { CoverUpload } from './CoverUpload';
 import { TemplateSelector } from './TemplateSelector';
 import { SizeSelector } from './SizeSelector';
+import { ExportHistory } from './ExportHistory';
 import { RotateCcw } from 'lucide-react';
 import { usePodcastStore } from '../store/usePodcastStore';
 
@@ -44,6 +45,10 @@ export function EditorPanel() {
 
         <div className="p-4 bg-zinc-900/50 rounded-xl border border-zinc-800">
           <SizeSelector />
+        </div>
+
+        <div className="p-4 bg-zinc-900/50 rounded-xl border border-zinc-800">
+          <ExportHistory />
         </div>
       </div>
 

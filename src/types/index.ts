@@ -23,3 +23,12 @@ export interface CardState {
   size: SizeType;
   rawChapterText: string;
 }
+
+export interface ExportRecord {
+  id: string;
+  podcastName: string;
+  episode: string;
+  template: TemplateType;
+  size: SizeType;
+  exportedAt: number;
+}

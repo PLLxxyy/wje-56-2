@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import { CardState, PodcastInfo, Chapter, TemplateType, SizeType } from '../types';
+import { CardState, PodcastInfo, Chapter, TemplateType, SizeType, ExportRecord } from '../types';
 import { parseChapters } from '../utils/chapterParser';
 
 const defaultPodcast: PodcastInfo = {
@@ -12,6 +12,7 @@ const defaultPodcast: PodcastInfo = {
 };
 
 interface PodcastStore extends CardState {
+  exportHistory: ExportRecord[];
   setPodcast: (info: Partial<PodcastInfo>) => void;
   setRawChapterText: (text: string) => void;
   setChapters: (chapters: Chapter[]) => void;
@@ -21,6 +22,9 @@ interface PodcastStore extends CardState {
   setTemplate: (template: TemplateType) => void;
   setSize: (size: SizeType) => void;
   reset: () => void;
+  addExportRecord: (record: Omit<ExportRecord, 'id' | 'exportedAt'>) => void;
+  removeExportRecord: (id: string) => void;
+  clearExportHistory: () => void;
 }
 
 const defaultRawText = `00:00 开场介绍
@@ -40,6 +44,7 @@ export const usePodcastStore = create<PodcastStore>()(
       template: 'dark',
       size: 'portrait',
       rawChapterText: defaultRawText,
+      exportHistory: [],
 
       setPodcast: (info) =>
         set((state) => ({
@@ -90,6 +95,25 @@ export const usePodcastStore = create<PodcastStore>()(
           size: 'portrait',
           rawChapterText: '',
         }),
+
+      addExportRecord: (record) =>
+        set((state) => ({
+          exportHistory: [
+            {
+              ...record,
+              id: `export-${Date.now()}`,
+              exportedAt: Date.now(),
+            },
+            ...state.exportHistory,
+          ],
+        })),
+
+      removeExportRecord: (id) =>
+        set((state) => ({
+          exportHistory: state.exportHistory.filter((r) => r.id !== id),
+        })),
+
+      clearExportHistory: () => set({ exportHistory: [] }),
     }),
     {
       name: 'podcast-card-storage',
@@ -99,6 +123,7 @@ export const usePodcastStore = create<PodcastStore>()(
         chapters: state.chapters,
         template: state.template,
         size: state.size,
+        exportHistory: state.exportHistory,
       }),
     }
   )

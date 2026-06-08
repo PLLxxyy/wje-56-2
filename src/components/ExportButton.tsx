@@ -9,7 +9,7 @@ interface ExportButtonProps {
 
 export function ExportButton({ targetRef }: ExportButtonProps) {
   const [exporting, setExporting] = useState(false);
-  const { size, podcast } = usePodcastStore();
+  const { size, podcast, template, addExportRecord } = usePodcastStore();
 
   const handleExport = async () => {
     if (!targetRef.current) return;
@@ -20,6 +20,12 @@ export function ExportButton({ targetRef }: ExportButtonProps) {
         ? `${podcast.name}-${podcast.episode || 'card'}`.replace(/\s+/g, '-')
         : 'podcast-card';
       await exportCardAsImage(targetRef.current, size, filename);
+      addExportRecord({
+        podcastName: podcast.name || '未命名播客',
+        episode: podcast.episode || '',
+        template,
+        size,
+      });
     } catch (error) {
       console.error('导出失败:', error);
     } finally {
